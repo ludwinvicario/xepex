@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b0f17">
-    <meta name="description" content="Cuéntanos qué te incomoda. En Apex Confort te escuchamos y buscamos contigo un próximo paso más simple.">
-    <title>Apex Confort | Un problema menos</title>
+    <meta name="description" content="Una pausa guiada para reflexionar sobre eso que te incomoda. Privada, sin respuestas automáticas ni datos enviados.">
+    <title>Apex Confort | Una pausa para pensar</title>
     <link rel="canonical" href="https://ludwinvicario.github.io/xepex/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ludwinvicario.github.io/xepex/">
-    <meta property="og:title" content="Apex Confort | Un problema menos">
-    <meta property="og:description" content="Cuéntanos qué te incomoda. Busquemos juntos por dónde empezar.">
+    <meta property="og:title" content="Apex Confort | Una pausa para pensar">
+    <meta property="og:description" content="Reflexiones guiadas para mirar con calma eso que te incomoda.">
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M32 10 10 29h7v23h10V38h10v14h10V29h7L32 10Z' fill='%232563eb'/%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -335,15 +335,70 @@
             font-size: .8rem;
         }
 
-        .form-result {
-            margin: 12px 0 0;
-            padding: 12px 14px;
-            border: 1px solid rgba(75, 131, 255, .3);
-            border-radius: 10px;
-            background: var(--blue-soft);
-            color: #dce7ff;
-            font-size: .84rem;
-            line-height: 1.6;
+        .reflection-card {
+            margin-top: 18px;
+            padding: 22px;
+            border: 1px solid rgba(75, 131, 255, .32);
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(75, 131, 255, .11), rgba(18, 26, 39, .96) 58%);
+            color: var(--text);
+            text-align: left;
+        }
+
+        .reflection-kicker {
+            margin: 0 0 8px;
+            color: #a9c5ff;
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .reflection-title {
+            margin: 0 0 10px;
+            font-size: 1.12rem;
+            letter-spacing: -.025em;
+        }
+
+        .reflection-copy {
+            margin: 0;
+            color: #c1ccdc;
+            font-size: .9rem;
+            line-height: 1.75;
+        }
+
+        .reflection-prompt {
+            margin-top: 17px;
+            padding: 15px;
+            border-left: 3px solid var(--blue);
+            border-radius: 0 10px 10px 0;
+            background: rgba(11, 15, 23, .55);
+        }
+
+        .reflection-prompt h4,
+        .reflection-step h4 {
+            margin: 0 0 6px;
+            color: var(--text);
+            font-size: .82rem;
+        }
+
+        .reflection-prompt p,
+        .reflection-step p {
+            margin: 0;
+            color: #c1ccdc;
+            font-size: .85rem;
+            line-height: 1.65;
+        }
+
+        .reflection-step {
+            margin-top: 15px;
+        }
+
+        .reflection-footnote {
+            margin: 16px 0 0;
+            color: var(--muted);
+            font-size: .77rem;
+            line-height: 1.55;
         }
 
         .how-section {
@@ -526,85 +581,98 @@
                     </a>
                 </li>
                 <li><a href="#como-funciona">Cómo funciona</a></li>
-                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#privacidad">Privacidad</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
         <section class="hero" id="inicio" aria-labelledby="hero-title">
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Un problema menos, un poco más de calma</p>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Un espacio para hacer una pausa, sin apuro</p>
             <h1 id="hero-title">¿Qué te <span>incomoda</span> hoy?</h1>
-            <p class="hero-copy">A veces solo hace falta encontrar por dónde empezar. Cuéntanos qué necesitas y conversemos sobre una forma más simple de resolverlo.</p>
+            <p class="hero-copy">No hace falta encontrar las palabras perfectas. Elige el tema que más se acerca, escribe lo que te pesa y recibe una reflexión para mirarlo desde otra perspectiva.</p>
 
             <form class="choice-panel" id="help-form">
                 <fieldset class="choice-group">
-                    <legend class="choice-label">¿Qué te gustaría resolver?</legend>
+                    <legend class="choice-label">¿Qué tema se te está haciendo pesado?</legend>
                     <div class="choices">
-                        <button class="choice" type="button" aria-pressed="false" data-choice="Me falta tiempo para resolver algo">
+                        <button class="choice" type="button" aria-pressed="false" data-reflection="time">
                             <span class="choice-icon" aria-hidden="true">⌛</span>
                             <span>Me falta tiempo</span>
                         </button>
-                        <button class="choice" type="button" aria-pressed="false" data-choice="No sé a quién acudir">
+                        <button class="choice" type="button" aria-pressed="false" data-reflection="support">
                             <span class="choice-icon" aria-hidden="true">🔎</span>
                             <span>No sé a quién acudir</span>
                         </button>
-                        <button class="choice" type="button" aria-pressed="false" data-choice="Necesito ayuda con algo cotidiano">
+                        <button class="choice" type="button" aria-pressed="false" data-reflection="everyday">
                             <span class="choice-icon" aria-hidden="true">🧩</span>
                             <span>Necesito resolver algo</span>
                         </button>
-                        <button class="choice" type="button" aria-pressed="false" data-choice="Tengo otra inquietud">
+                        <button class="choice" type="button" aria-pressed="false" data-reflection="other">
                             <span class="choice-icon" aria-hidden="true">💬</span>
                             <span>Es otra cosa</span>
                         </button>
                     </div>
                 </fieldset>
 
-                <label class="details-label" for="details">Si quieres, cuéntanos un poco más</label>
-                <textarea class="details-input" id="details" name="details" aria-describedby="form-note form-error form-result" placeholder="¿Qué te está complicando? Puedes explicarlo con tus palabras."></textarea>
+                <label class="details-label" for="details">Si quieres, ponlo en palabras</label>
+                <textarea class="details-input" id="details" name="details" aria-describedby="form-note form-error form-result" placeholder="Escribe lo que te gustaría ordenar, sin preocuparte por decirlo perfecto."></textarea>
                 <div class="form-bottom">
-                    <p class="form-note" id="form-note">Esta es una prueba: tus respuestas no se envían ni se guardan.</p>
+                    <p class="form-note" id="form-note">La reflexión se basa en el tema que eliges. Tu texto no se envía ni se guarda.</p>
                     <button class="action-button" type="submit">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 12h14"></path>
                             <path d="m12 5 7 7-7 7"></path>
                         </svg>
-                        Ver mi resumen
+                        Recibir una reflexión
                     </button>
                 </div>
                 <p class="form-error" id="form-error" role="status" aria-live="polite"></p>
-                <p class="form-result" id="form-result" role="status" aria-live="polite" hidden></p>
+                <div class="reflection-card" id="form-result" role="status" aria-live="polite" aria-atomic="true" hidden>
+                    <p class="reflection-kicker">Una pausa para ti</p>
+                    <h3 class="reflection-title" id="reflection-title"></h3>
+                    <p class="reflection-copy" id="reflection-copy"></p>
+                    <div class="reflection-prompt">
+                        <h4>Para pensar</h4>
+                        <p id="reflection-question"></p>
+                    </div>
+                    <div class="reflection-step">
+                        <h4>Un paso pequeño</h4>
+                        <p id="reflection-step"></p>
+                    </div>
+                    <p class="reflection-footnote">Quédate solo con lo que te haga sentido. No tienes que resolverlo todo ahora.</p>
+                </div>
             </form>
         </section>
 
         <section class="how-section" id="como-funciona" aria-labelledby="how-title">
             <div class="how-inner">
-                <h2 class="section-heading" id="how-title">Empecemos por escucharte</h2>
-                <p class="section-copy">Sin complicaciones ni compromisos: primero entendemos qué necesitas.</p>
+                <h2 class="section-heading" id="how-title">Una pausa para mirar lo que pasa</h2>
+                <p class="section-copy">No necesitas decidir nada ahora. Empieza por reconocer qué necesitas.</p>
                 <div class="steps">
                     <article class="step">
                         <span class="step-number">01</span>
-                        <h3>Cuéntanos</h3>
-                        <p>Elige lo que más se acerca a tu situación y descríbela a tu manera.</p>
+                        <h3>Elige un tema</h3>
+                        <p>Quédate con la opción que más se acerca. No tiene que encajar perfecto.</p>
                     </article>
                     <article class="step">
                         <span class="step-number">02</span>
-                        <h3>Lo conversamos</h3>
-                        <p>Entendemos qué necesitas y qué es importante para ti.</p>
+                        <h3>Ponlo en palabras</h3>
+                        <p>Escribe solo si te ayuda. Tu texto no se analiza ni sale de esta página.</p>
                     </article>
                     <article class="step">
                         <span class="step-number">03</span>
-                        <h3>Vemos el siguiente paso</h3>
-                        <p>Buscamos contigo una forma práctica de avanzar, según tu caso.</p>
+                        <h3>Recibe una reflexión</h3>
+                        <p>Lee una pregunta y un paso pequeño. Toma lo que te sirva y deja lo demás.</p>
                     </article>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer" id="contacto">
-        <span>© 2026 Apex Confort. Un problema menos, un poco más de calma.</span>
-        <span class="footer-contact">Estamos preparando nuevas formas de ayudarte.</span>
+    <footer class="site-footer" id="privacidad">
+        <span>© 2026 Apex Confort. Una pausa para pensar, sin apuro.</span>
+        <span class="footer-contact">Lo que escribes no se envía ni se guarda.</span>
     </footer>
 
     <script>
@@ -613,11 +681,47 @@
         const details = document.getElementById('details');
         const errorMessage = document.getElementById('form-error');
         const resultMessage = document.getElementById('form-result');
-        let selectedChoice = '';
+        const reflectionTitle = document.getElementById('reflection-title');
+        const reflectionCopy = document.getElementById('reflection-copy');
+        const reflectionQuestion = document.getElementById('reflection-question');
+        const reflectionStep = document.getElementById('reflection-step');
+        const reflections = {
+            time: {
+                title: 'No todo lo urgente merece el mismo lugar',
+                copy: 'Cuando el tiempo no alcanza, a veces no es falta de organización: son demasiadas cosas pidiendo atención a la vez. No tienes que resolverlo todo hoy para estar haciendo lo mejor que puedes.',
+                question: 'Si pudieras devolverle un poco de aire a tu día, ¿qué podrías dejar para después, compartir o hacer más pequeño?',
+                step: 'Elige una sola tarea y conviértela en un primer paso de diez minutos, o decide conscientemente cuándo retomarla.'
+            },
+            support: {
+                title: 'Pedir orientación también es avanzar',
+                copy: 'No saber a quién acudir puede hacer que una preocupación parezca más grande y solitaria. No tienes que llegar con todo perfectamente explicado; puedes empezar por la parte que sí tienes clara.',
+                question: '¿Qué te ayudaría más ahora: que alguien te escuche, que te explique opciones o que te acompañe en una tarea concreta?',
+                step: 'Prueba completar esta frase, aunque sea solo para ti: «Lo que más necesito que alguien entienda es…»'
+            },
+            everyday: {
+                title: 'Lo pequeño también puede ocupar mucho espacio',
+                copy: 'Un asunto cotidiano puede cansar cuando vuelve una y otra vez a la cabeza. No es exagerado querer resolverlo; merece atención sin que tenga que convertirse en una emergencia.',
+                question: '¿Qué parte, si se aclarara o resolviera, te devolvería más tranquilidad?',
+                step: 'Separa lo pendiente en tres partes: lo que puedes hacer, lo que necesitas averiguar y lo que puede esperar.'
+            },
+            other: {
+                title: 'No tienes que tenerlo todo claro',
+                copy: 'A veces la incomodidad aparece antes que las palabras. No tienes que justificarla ni encontrar una solución inmediata; puedes empezar por notar qué necesitas.',
+                question: 'Si esa sensación pudiera pedirte algo, ¿sería tiempo, claridad, apoyo o un límite?',
+                step: 'Escribe una frase que empiece con «Hoy me ayudaría…». No hace falta convertirla todavía en un plan.'
+            },
+            general: {
+                title: 'Ponerlo en palabras ya es una pausa',
+                copy: 'No hace falta ordenar toda la historia ni minimizar lo que te pasa. Mirar una preocupación con calma puede ayudar a distinguir lo que sientes de lo que aún no sabes.',
+                question: '¿Qué parte de esto necesita tu atención primero, aunque todavía no tengas una respuesta?',
+                step: 'Nombra una pregunta a la que sí puedas buscarle respuesta hoy. Lo demás puede esperar.'
+            }
+        };
+        let selectedReflection = '';
 
         choices.forEach((choice) => {
             choice.addEventListener('click', () => {
-                selectedChoice = choice.dataset.choice;
+                selectedReflection = choice.dataset.reflection;
                 choices.forEach((item) => item.setAttribute('aria-pressed', String(item === choice)));
                 errorMessage.textContent = '';
                 resultMessage.hidden = true;
@@ -631,16 +735,16 @@
 
         form.addEventListener('submit', (event) => {
             event.preventDefault();
-            if (!selectedChoice && !details.value.trim()) {
-                errorMessage.textContent = 'Elige una opción o cuéntanos brevemente qué te incomoda.';
+            if (!selectedReflection && !details.value.trim()) {
+                errorMessage.textContent = 'Elige el tema que más se acerca o escribe lo que te gustaría poner en palabras.';
                 return;
             }
 
-            const summary = [
-                selectedChoice ? `Lo que quieres resolver: ${selectedChoice}.` : '',
-                details.value.trim() ? `Lo que nos contarías: ${details.value.trim()}` : ''
-            ].filter(Boolean).join(' ');
-            resultMessage.textContent = `${summary} Esta prueba no envía ni guarda tus respuestas.`;
+            const reflection = reflections[selectedReflection || 'general'];
+            reflectionTitle.textContent = reflection.title;
+            reflectionCopy.textContent = reflection.copy;
+            reflectionQuestion.textContent = reflection.question;
+            reflectionStep.textContent = reflection.step;
             resultMessage.hidden = false;
             errorMessage.textContent = '';
         });
