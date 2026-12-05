@@ -14,7 +14,7 @@
     <meta property="og:title" content="Apex Confort | Una pausa para pensar">
     <meta property="og:description" content="Reflexiones guiadas para mirar con calma eso que te incomoda.">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5f1e9'/%3E%3Cpath d='M32 10 10 29h7v23h10V38h10v14h10V29h7L32 10Z' fill='%235b735f'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5f1e9'/%3E%3Cpath d='M32 10 10 29h7v23h10V38h10v14h10V29h7L32 10Z' fill='%23237a4b'/%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -25,9 +25,9 @@
             --border: #e2d8ca;
             --text: #352f29;
             --muted: #645d53;
-            --accent: #5b735f;
-            --accent-strong: #425b47;
-            --accent-soft: rgba(91, 115, 95, .13);
+            --accent: #237a4b;
+            --accent-strong: #195e39;
+            --accent-soft: rgba(35, 122, 75, .13);
         }
 
         * {
@@ -113,7 +113,7 @@
         .nav-links a:focus-visible,
         .choice:focus-visible,
         .action-button:focus-visible {
-            outline: 3px solid #9a654c;
+            outline: 3px solid var(--accent);
             outline-offset: 3px;
         }
 
@@ -141,7 +141,7 @@
             gap: 9px;
             margin: 0 0 23px;
             padding: 9px 14px;
-            border: 1px solid rgba(91, 115, 95, .28);
+            border: 1px solid rgba(35, 122, 75, .28);
             border-radius: 999px;
             background: var(--accent-soft);
             color: var(--accent-strong);
@@ -154,8 +154,8 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #b77c55;
-            box-shadow: 0 0 12px rgba(183, 124, 85, .45);
+            background: var(--accent);
+            box-shadow: 0 0 12px rgba(35, 122, 75, .35);
         }
 
         h1 {
@@ -228,7 +228,7 @@
 
         .choice:hover {
             transform: translateY(-2px);
-            border-color: #9aaa96;
+            border-color: #7ea58a;
             background: var(--surface-hover);
         }
 
@@ -236,7 +236,7 @@
             border-color: var(--accent);
             background: var(--accent-soft);
             color: var(--text);
-            box-shadow: 0 0 0 2px rgba(91, 115, 95, .12);
+            box-shadow: 0 0 0 2px rgba(35, 122, 75, .12);
         }
 
         .choice-icon {
@@ -252,7 +252,7 @@
         }
 
         .choice[aria-pressed="true"] .choice-icon {
-            background: rgba(91, 115, 95, .18);
+            background: rgba(35, 122, 75, .18);
         }
 
         .details-label {
@@ -285,13 +285,13 @@
 
         .details-input:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(91, 115, 95, .16);
+            box-shadow: 0 0 0 3px rgba(35, 122, 75, .16);
         }
 
         .writing-guide {
             margin-top: 10px;
             padding-left: 12px;
-            border-left: 2px solid rgba(91, 115, 95, .58);
+            border-left: 2px solid rgba(35, 122, 75, .58);
             color: var(--muted);
             font-size: .8rem;
             line-height: 1.55;
@@ -362,9 +362,9 @@
         .reflection-card {
             margin-top: 18px;
             padding: 22px;
-            border: 1px solid rgba(91, 115, 95, .28);
+            border: 1px solid rgba(35, 122, 75, .28);
             border-radius: 16px;
-            background: linear-gradient(145deg, rgba(91, 115, 95, .1), rgba(255, 253, 248, .98) 58%);
+            background: linear-gradient(145deg, rgba(35, 122, 75, .1), rgba(255, 253, 248, .98) 58%);
             color: var(--text);
             text-align: left;
         }
