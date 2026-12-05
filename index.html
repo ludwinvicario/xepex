@@ -283,6 +283,25 @@
             box-shadow: 0 0 0 3px rgba(75, 131, 255, .15);
         }
 
+        .writing-guide {
+            margin-top: 10px;
+            padding-left: 12px;
+            border-left: 2px solid rgba(75, 131, 255, .55);
+            color: var(--muted);
+            font-size: .8rem;
+            line-height: 1.55;
+        }
+
+        .writing-guide-label {
+            margin: 0 0 3px;
+            color: #a9c5ff;
+            font-weight: 700;
+        }
+
+        .writing-guide p:last-child {
+            margin: 0;
+        }
+
         .form-bottom {
             display: flex;
             align-items: center;
@@ -623,9 +642,13 @@
                 </fieldset>
 
                 <label class="details-label" for="details">Si quieres, ponlo en palabras</label>
-                <textarea class="details-input" id="details" name="details" aria-describedby="form-note form-error form-result" placeholder="Escribe lo que te gustaría ordenar, sin preocuparte por decirlo perfecto."></textarea>
+                <textarea class="details-input" id="details" name="details" aria-describedby="form-note form-error form-result writing-prompt" placeholder="Escribe solo lo que te sientas cómodo compartiendo."></textarea>
+                <div class="writing-guide" id="writing-prompt" aria-live="polite">
+                    <p class="writing-guide-label">Si te sirve para empezar:</p>
+                    <p id="writing-prompt-text">¿Qué te gustaría ordenar ahora, sin tener que explicarlo todo?</p>
+                </div>
                 <div class="form-bottom">
-                    <p class="form-note" id="form-note">La reflexión se basa en el tema que eliges. Tu texto no se envía ni se guarda.</p>
+                    <p class="form-note" id="form-note">La reflexión usa el tema que eliges; tu texto no se analiza, no se envía ni se guarda.</p>
                     <button class="action-button" type="submit">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 12h14"></path>
@@ -642,6 +665,10 @@
                     <div class="reflection-prompt">
                         <h4>Para pensar</h4>
                         <p id="reflection-question"></p>
+                    </div>
+                    <div class="reflection-prompt" id="reflection-followup" hidden>
+                        <h4>Si quieres seguir explorando</h4>
+                        <p id="reflection-followup-question"></p>
                     </div>
                     <div class="reflection-step">
                         <h4>Un paso pequeño</h4>
@@ -693,6 +720,23 @@
         const reflectionCopy = document.getElementById('reflection-copy');
         const reflectionQuestion = document.getElementById('reflection-question');
         const reflectionStep = document.getElementById('reflection-step');
+        const writingPromptText = document.getElementById('writing-prompt-text');
+        const reflectionFollowup = document.getElementById('reflection-followup');
+        const reflectionFollowupQuestion = document.getElementById('reflection-followup-question');
+        const writingPrompts = {
+            time: '¿Qué parte de tu día te gustaría hacer un poco más llevadera?',
+            support: '¿Qué te gustaría que alguien comprendiera o te ayudara a resolver?',
+            everyday: '¿Qué es lo que más te gustaría aclarar de este asunto?',
+            other: '¿Qué te gustaría poder decir, aunque todavía no encuentres las palabras exactas?',
+            general: '¿Qué te gustaría ordenar ahora, sin tener que explicarlo todo?'
+        };
+        const followupQuestions = {
+            time: 'De todo lo que estás llevando, ¿qué podría esperar o compartirse con alguien?',
+            support: '¿Cuál sería un primer paso cómodo para buscar el apoyo que necesitas?',
+            everyday: '¿Qué pequeño paso te acercaría a resolverlo sin tener que hacerlo todo de una vez?',
+            other: '¿Qué te ayudaría a sentirte un poco más tranquilo o acompañado ahora?',
+            general: 'Después de ponerlo en palabras, ¿hay algo que ves con un poco más de claridad?'
+        };
         const reflections = {
             time: [
                 {
@@ -836,6 +880,7 @@
         choices.forEach((choice) => {
             choice.addEventListener('click', () => {
                 selectedReflection = choice.dataset.reflection;
+                writingPromptText.textContent = writingPrompts[selectedReflection];
                 choices.forEach((item) => item.setAttribute('aria-pressed', String(item === choice)));
                 errorMessage.textContent = '';
                 resultMessage.hidden = true;
@@ -858,11 +903,14 @@
                 return;
             }
 
-            const reflection = getNextReflection(selectedReflection || 'general');
+            const category = selectedReflection || 'general';
+            const reflection = getNextReflection(category);
             reflectionTitle.textContent = reflection.title;
             reflectionCopy.textContent = reflection.copy;
             reflectionQuestion.textContent = reflection.question;
             reflectionStep.textContent = reflection.step;
+            reflectionFollowupQuestion.textContent = followupQuestions[category];
+            reflectionFollowup.hidden = !details.value.trim();
             resultMessage.hidden = false;
             errorMessage.textContent = '';
         });
