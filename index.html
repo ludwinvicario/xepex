@@ -93,11 +93,15 @@
         }
 
         .nav-links a {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
             color: var(--muted);
             font-size: .9rem;
             font-weight: 600;
             text-decoration: none;
             transition: color .2s ease;
+            white-space: nowrap;
         }
 
         .nav-links a:hover,
@@ -532,10 +536,6 @@
                 font-size: .8rem;
             }
 
-            .home-link span {
-                display: none;
-            }
-
             .hero {
                 padding: 62px 18px 54px;
             }
@@ -579,6 +579,22 @@
                 align-items: flex-start;
                 flex-direction: column;
                 padding: 21px 18px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .nav {
+                min-height: 0;
+                flex-wrap: wrap;
+                row-gap: 2px;
+                padding-top: 8px;
+                padding-bottom: 8px;
+            }
+
+            .nav-links {
+                flex: 1 0 100%;
+                justify-content: space-between;
+                gap: 8px;
             }
         }
 
