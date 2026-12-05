@@ -736,6 +736,10 @@
             });
         });
 
+        details.addEventListener('focus', () => {
+            choices.forEach((choice) => choice.setAttribute('aria-pressed', 'false'));
+        });
+
         details.addEventListener('input', () => {
             errorMessage.textContent = '';
             resultMessage.hidden = true;
