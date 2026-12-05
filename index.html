@@ -694,30 +694,110 @@
         const reflectionQuestion = document.getElementById('reflection-question');
         const reflectionStep = document.getElementById('reflection-step');
         const reflections = {
-            time: {
-                title: 'No todo lo urgente merece el mismo lugar',
-                copy: 'Cuando el tiempo no alcanza, a veces no es falta de organización: son demasiadas cosas pidiendo atención a la vez. No tienes que resolverlo todo hoy para estar haciendo lo mejor que puedes.',
-                question: 'Si pudieras devolverle un poco de aire a tu día, ¿qué podrías dejar para después, compartir o hacer más pequeño?',
-                step: 'Elige una sola tarea y conviértela en un primer paso de diez minutos, o decide conscientemente cuándo retomarla.'
-            },
-            support: {
-                title: 'Pedir orientación también es avanzar',
-                copy: 'No saber a quién acudir puede hacer que una preocupación parezca más grande y solitaria. No tienes que llegar con todo perfectamente explicado; puedes empezar por la parte que sí tienes clara.',
-                question: '¿Qué te ayudaría más ahora: que alguien te escuche, que te explique opciones o que te acompañe en una tarea concreta?',
-                step: 'Prueba completar esta frase, aunque sea solo para ti: «Lo que más necesito que alguien entienda es…»'
-            },
-            everyday: {
-                title: 'Lo pequeño también puede ocupar mucho espacio',
-                copy: 'Un asunto cotidiano puede cansar cuando vuelve una y otra vez a la cabeza. No es exagerado querer resolverlo; merece atención sin que tenga que convertirse en una emergencia.',
-                question: '¿Qué parte, si se aclarara o resolviera, te devolvería más tranquilidad?',
-                step: 'Separa lo pendiente en tres partes: lo que puedes hacer, lo que necesitas averiguar y lo que puede esperar.'
-            },
-            other: {
-                title: 'No tienes que tenerlo todo claro',
-                copy: 'A veces la incomodidad aparece antes que las palabras. No tienes que justificarla ni encontrar una solución inmediata; puedes empezar por notar qué necesitas.',
-                question: 'Si esa sensación pudiera pedirte algo, ¿sería tiempo, claridad, apoyo o un límite?',
-                step: 'Escribe una frase que empiece con «Hoy me ayudaría…». No hace falta convertirla todavía en un plan.'
-            },
+            time: [
+                {
+                    title: 'No todo lo urgente merece el mismo lugar',
+                    copy: 'Cuando el tiempo no alcanza, a veces no es falta de organización: son demasiadas cosas pidiendo atención a la vez. No tienes que resolverlo todo hoy para estar haciendo lo mejor que puedes.',
+                    question: 'Si pudieras devolverle un poco de aire a tu día, ¿qué podrías dejar para después, compartir o hacer más pequeño?',
+                    step: 'Elige una sola tarea y conviértela en un primer paso de diez minutos, o decide conscientemente cuándo retomarla.'
+                },
+                {
+                    title: 'Hacer menos también puede ser una decisión',
+                    copy: 'Cuando todo parece importante, cuesta encontrar por dónde empezar. Elegir qué puede esperar no significa que no te importe; también puede ser una forma de cuidar tu energía.',
+                    question: '¿Qué asunto podría esperar un poco sin que pase nada importante?',
+                    step: 'Si te sirve, mueve una tarea para otro momento o pide ayuda con una parte concreta.'
+                },
+                {
+                    title: 'No todo necesita resolverse hoy',
+                    copy: 'La lista de pendientes puede hacer que cada cosa parezca igual de urgente. Separar lo que realmente tiene plazo de lo que puede esperar puede darte un poco más de espacio.',
+                    question: '¿Qué necesita tu atención hoy y qué podría quedar para otro día?',
+                    step: 'Escoge una prioridad para hoy y date permiso de dejar el resto anotado para después.'
+                },
+                {
+                    title: 'El descanso también merece un espacio',
+                    copy: 'A veces esperamos terminar todo para recién parar, pero la lista puede no acabarse nunca. Una pausa breve también puede ayudarte a continuar con más claridad.',
+                    question: '¿Qué pausa pequeña y posible te daría algo de aire hoy?',
+                    step: 'Si puedes, reserva unos minutos para descansar sin convertirlo en otra tarea que debas cumplir perfecto.'
+                }
+            ],
+            support: [
+                {
+                    title: 'Pedir orientación también es avanzar',
+                    copy: 'No saber a quién acudir puede hacer que una preocupación parezca más grande y solitaria. No tienes que llegar con todo perfectamente explicado; puedes empezar por la parte que sí tienes clara.',
+                    question: '¿Qué te ayudaría más ahora: que alguien te escuche, que te explique opciones o que te acompañe en una tarea concreta?',
+                    step: 'Prueba completar esta frase, aunque sea solo para ti: «Lo que más necesito que alguien entienda es…»'
+                },
+                {
+                    title: 'Puedes empezar con una pregunta pequeña',
+                    copy: 'No hace falta contar toda la historia para pedir una primera orientación. A veces basta con decir qué parte no sabes cómo resolver.',
+                    question: '¿Qué te gustaría entender mejor antes de decidir qué hacer?',
+                    step: 'Si te nace, escribe una pregunta sencilla para alguien que pueda orientarte.'
+                },
+                {
+                    title: 'No tienes que pedirlo todo de una vez',
+                    copy: 'Pedir apoyo puede sentirse más llevadero cuando sabes qué necesitas en este momento. Puede ser compañía, una opinión o ayuda con un paso concreto.',
+                    question: '¿Qué tipo de apoyo te aliviaría un poco ahora mismo?',
+                    step: 'Elige una cosa pequeña que podrías pedir, sin exigirte explicar más de lo que quieras.'
+                },
+                {
+                    title: 'Encontrar apoyo puede tomar más de un paso',
+                    copy: 'A veces la primera persona o respuesta no es la adecuada, y eso no significa que no haya opciones. Puedes avanzar con calma y buscar a quien tenga la experiencia que necesitas.',
+                    question: '¿Qué característica te haría sentir con más confianza al pedir orientación?',
+                    step: 'Piensa en una persona o servicio confiable que podrías consultar cuando estés listo.'
+                }
+            ],
+            everyday: [
+                {
+                    title: 'Lo pequeño también puede ocupar mucho espacio',
+                    copy: 'Un asunto cotidiano puede cansar cuando vuelve una y otra vez a la cabeza. No es exagerado querer resolverlo; merece atención sin que tenga que convertirse en una emergencia.',
+                    question: '¿Qué parte, si se aclarara o resolviera, te devolvería más tranquilidad?',
+                    step: 'Separa lo pendiente en tres partes: lo que puedes hacer, lo que necesitas averiguar y lo que puede esperar.'
+                },
+                {
+                    title: 'Puedes empezar antes de tener el plan completo',
+                    copy: 'Cuando una tarea parece grande, esperar a tener todo claro puede dejarte inmóvil. No necesitas conocer cada paso para comenzar por el que ya tienes a la vista.',
+                    question: '¿Qué parte de esto ya sabes cómo empezar?',
+                    step: 'Prueba dedicarle unos minutos a ese primer paso; después puedes decidir si quieres continuar.'
+                },
+                {
+                    title: 'Una solución suficiente también cuenta',
+                    copy: 'A veces buscamos la manera perfecta de resolver algo y eso vuelve más pesado un asunto cotidiano. Una opción que te sirva ahora puede ser un buen comienzo.',
+                    question: '¿Qué tendría que pasar para que esto quedara suficientemente resuelto por hoy?',
+                    step: 'Define un resultado sencillo y alcanzable, sin exigirte resolver más de lo necesario.'
+                },
+                {
+                    title: 'Una pregunta concreta puede abrir camino',
+                    copy: 'Si un asunto se siente confuso, tal vez todavía falta una pieza de información. Identificar qué necesitas saber puede hacer que el siguiente paso sea más claro.',
+                    question: '¿Qué dato o respuesta te ayudaría a decidir qué hacer después?',
+                    step: 'Convierte esa duda en una pregunta concreta y busca la respuesta cuando te venga bien.'
+                }
+            ],
+            other: [
+                {
+                    title: 'No tienes que tenerlo todo claro',
+                    copy: 'A veces la incomodidad aparece antes que las palabras. No tienes que justificarla ni encontrar una solución inmediata; puedes empezar por notar qué necesitas.',
+                    question: 'Si esa sensación pudiera pedirte algo, ¿sería tiempo, claridad, apoyo o un límite?',
+                    step: 'Escribe una frase que empiece con «Hoy me ayudaría…». No hace falta convertirla todavía en un plan.'
+                },
+                {
+                    title: 'No necesitas ponerle nombre a todo ahora',
+                    copy: 'Puede haber momentos en que solo sabes que algo se siente distinto o pesado. No tienes que explicarlo perfectamente para darte un poco de espacio.',
+                    question: '¿Qué haría este momento un poco más amable para ti?',
+                    step: 'Si te sirve, elige una palabra para describir cómo estás, sin intentar corregir lo que sientes.'
+                },
+                {
+                    title: 'Lo que sientes merece espacio, no prisa',
+                    copy: 'No siempre aparece una respuesta apenas reconocemos lo que nos pasa. Puedes darte tiempo para entenderlo sin obligarte a decidir ahora.',
+                    question: '¿Qué necesitas más en este momento: una pausa, compañía o un poco de claridad?',
+                    step: 'Elige una forma sencilla de darte ese espacio, aunque sea por unos minutos.'
+                },
+                {
+                    title: 'A veces la claridad empieza por lo que necesitas',
+                    copy: 'No tienes que resolver toda la situación para notar qué te haría sentir más tranquilo o respetado. Esa pequeña claridad puede servirte como punto de partida.',
+                    question: '¿Hay algo que quisieras pedir, cuidar o dejar para después?',
+                    step: 'Completa para ti esta frase: «Por ahora, me ayudaría…».'
+                }
+            ],
             general: {
                 title: 'Ponerlo en palabras ya es una pausa',
                 copy: 'No hace falta ordenar toda la historia ni minimizar lo que te pasa. Mirar una preocupación con calma puede ayudar a distinguir lo que sientes de lo que aún no sabes.',
@@ -725,7 +805,33 @@
                 step: 'Nombra una pregunta a la que sí puedas buscarle respuesta hoy. Lo demás puede esperar.'
             }
         };
+        const seenReflectionIndexes = {
+            time: [],
+            support: [],
+            everyday: [],
+            other: []
+        };
         let selectedReflection = '';
+
+        function getNextReflection(category) {
+            const options = reflections[category];
+            if (!Array.isArray(options)) {
+                return reflections.general;
+            }
+
+            const seen = seenReflectionIndexes[category];
+            let availableIndexes = options
+                .map((_, index) => index)
+                .filter((index) => !seen.includes(index));
+            if (availableIndexes.length === 0) {
+                seen.length = 0;
+                availableIndexes = options.map((_, index) => index);
+            }
+
+            const selectedIndex = availableIndexes[Math.floor(Math.random() * availableIndexes.length)];
+            seen.push(selectedIndex);
+            return options[selectedIndex];
+        }
 
         choices.forEach((choice) => {
             choice.addEventListener('click', () => {
@@ -752,7 +858,7 @@
                 return;
             }
 
-            const reflection = reflections[selectedReflection || 'general'];
+            const reflection = getNextReflection(selectedReflection || 'general');
             reflectionTitle.textContent = reflection.title;
             reflectionCopy.textContent = reflection.copy;
             reflectionQuestion.textContent = reflection.question;
