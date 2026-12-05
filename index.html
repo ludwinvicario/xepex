@@ -467,6 +467,7 @@
 
         .site-footer {
             display: flex;
+            flex-wrap: wrap;
             width: min(1120px, 100%);
             align-items: center;
             justify-content: space-between;
@@ -481,6 +482,12 @@
             color: #b7ceff;
             font-weight: 700;
             text-decoration: none;
+        }
+
+        .footer-disclaimer {
+            flex-basis: 100%;
+            margin: 0;
+            line-height: 1.6;
         }
 
         .footer-contact:hover {
@@ -673,6 +680,7 @@
     <footer class="site-footer" id="privacidad">
         <span>© 2026 Apex Confort. Una pausa para pensar, sin apuro.</span>
         <span class="footer-contact">Lo que escribes no se envía ni se guarda.</span>
+        <p class="footer-disclaimer">Una pausa para ordenar ideas en el día a día. No reemplaza la guía de un profesional de la salud; si sientes que lo que llevas pesa demasiado, pedir acompañamiento siempre es válido.</p>
     </footer>
 
     <script>
