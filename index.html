@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b0f17">
+    <meta name="theme-color" content="#f5f1e9">
     <meta name="description" content="Una pausa guiada para reflexionar sobre eso que te incomoda. Privada, sin respuestas automáticas ni datos enviados.">
     <meta name="google-site-verification" content="FAWknjCv-eS0BFIj3w-iq5pokCJhPfTXL2p76sQS-LU">
     <title>Apex Confort | Una pausa para pensar</title>
@@ -14,19 +14,20 @@
     <meta property="og:title" content="Apex Confort | Una pausa para pensar">
     <meta property="og:description" content="Reflexiones guiadas para mirar con calma eso que te incomoda.">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M32 10 10 29h7v23h10V38h10v14h10V29h7L32 10Z' fill='%232563eb'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5f1e9'/%3E%3Cpath d='M32 10 10 29h7v23h10V38h10v14h10V29h7L32 10Z' fill='%235b735f'/%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            color-scheme: dark;
-            --page: #0b0f17;
-            --surface: #121a27;
-            --surface-hover: #182438;
-            --border: #253247;
-            --text: #f8fafc;
-            --muted: #9aa9bd;
-            --blue: #4b83ff;
-            --blue-soft: rgba(75, 131, 255, .13);
+            color-scheme: light;
+            --page: #f5f1e9;
+            --surface: #fffdf8;
+            --surface-hover: #f2ebdf;
+            --border: #e2d8ca;
+            --text: #352f29;
+            --muted: #645d53;
+            --accent: #5b735f;
+            --accent-strong: #425b47;
+            --accent-soft: rgba(91, 115, 95, .13);
         }
 
         * {
@@ -41,7 +42,7 @@
             min-height: 100vh;
             margin: 0;
             background:
-                radial-gradient(ellipse at 50% 20%, rgba(37, 99, 235, .13), transparent 40%),
+                radial-gradient(ellipse at 50% 20%, rgba(190, 151, 111, .14), transparent 42%),
                 var(--page);
             color: var(--text);
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -55,8 +56,8 @@
             position: sticky;
             z-index: 5;
             top: 0;
-            border-bottom: 1px solid rgba(37, 50, 71, .8);
-            background: rgba(11, 15, 23, .86);
+            border-bottom: 1px solid rgba(226, 216, 202, .9);
+            background: rgba(250, 247, 241, .92);
             backdrop-filter: blur(14px);
         }
 
@@ -79,7 +80,7 @@
         }
 
         .logo span {
-            color: var(--blue);
+            color: var(--accent);
         }
 
         .nav-links {
@@ -112,7 +113,7 @@
         .nav-links a:focus-visible,
         .choice:focus-visible,
         .action-button:focus-visible {
-            outline: 3px solid #a9c5ff;
+            outline: 3px solid #9a654c;
             outline-offset: 3px;
         }
 
@@ -140,10 +141,10 @@
             gap: 9px;
             margin: 0 0 23px;
             padding: 9px 14px;
-            border: 1px solid rgba(75, 131, 255, .3);
+            border: 1px solid rgba(91, 115, 95, .28);
             border-radius: 999px;
-            background: var(--blue-soft);
-            color: #b7ceff;
+            background: var(--accent-soft);
+            color: var(--accent-strong);
             font-size: .78rem;
             font-weight: 700;
             letter-spacing: .02em;
@@ -153,8 +154,8 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--blue);
-            box-shadow: 0 0 12px var(--blue);
+            background: #b77c55;
+            box-shadow: 0 0 12px rgba(183, 124, 85, .45);
         }
 
         h1 {
@@ -166,7 +167,7 @@
         }
 
         h1 span {
-            color: var(--blue);
+            color: var(--accent);
         }
 
         .hero-copy {
@@ -182,9 +183,9 @@
             padding: 25px;
             border: 1px solid var(--border);
             border-radius: 22px;
-            background: rgba(18, 26, 39, .82);
+            background: rgba(255, 253, 248, .9);
             text-align: left;
-            box-shadow: 0 24px 80px rgba(0, 0, 0, .18);
+            box-shadow: 0 24px 80px rgba(83, 66, 47, .09);
         }
 
         .choice-label {
@@ -215,8 +216,8 @@
             padding: 13px 15px;
             border: 1px solid var(--border);
             border-radius: 13px;
-            background: #0e1520;
-            color: #dce5f2;
+            background: #fffaf3;
+            color: var(--text);
             cursor: pointer;
             font: inherit;
             font-size: .88rem;
@@ -227,15 +228,15 @@
 
         .choice:hover {
             transform: translateY(-2px);
-            border-color: #476ba7;
+            border-color: #9aaa96;
             background: var(--surface-hover);
         }
 
         .choice[aria-pressed="true"] {
-            border-color: var(--blue);
-            background: var(--blue-soft);
-            color: #fff;
-            box-shadow: 0 0 0 2px rgba(75, 131, 255, .12);
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--text);
+            box-shadow: 0 0 0 2px rgba(91, 115, 95, .12);
         }
 
         .choice-icon {
@@ -245,19 +246,19 @@
             flex: 0 0 34px;
             place-items: center;
             border-radius: 10px;
-            background: rgba(148, 163, 184, .1);
-            color: #a9c5ff;
+            background: rgba(178, 153, 120, .15);
+            color: var(--accent-strong);
             font-size: 1rem;
         }
 
         .choice[aria-pressed="true"] .choice-icon {
-            background: rgba(75, 131, 255, .2);
+            background: rgba(91, 115, 95, .18);
         }
 
         .details-label {
             display: block;
             margin: 20px 0 8px;
-            color: #dce5f2;
+            color: #494239;
             font-size: .84rem;
             font-weight: 700;
         }
@@ -271,7 +272,7 @@
             border: 1px solid var(--border);
             border-radius: 12px;
             outline: none;
-            background: #0b111b;
+            background: #fffdf9;
             color: var(--text);
             font: inherit;
             font-size: .9rem;
@@ -279,18 +280,18 @@
         }
 
         .details-input::placeholder {
-            color: #738198;
+            color: #766d61;
         }
 
         .details-input:focus {
-            border-color: var(--blue);
-            box-shadow: 0 0 0 3px rgba(75, 131, 255, .15);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(91, 115, 95, .16);
         }
 
         .writing-guide {
             margin-top: 10px;
             padding-left: 12px;
-            border-left: 2px solid rgba(75, 131, 255, .55);
+            border-left: 2px solid rgba(91, 115, 95, .58);
             color: var(--muted);
             font-size: .8rem;
             line-height: 1.55;
@@ -298,7 +299,7 @@
 
         .writing-guide-label {
             margin: 0 0 3px;
-            color: #a9c5ff;
+            color: var(--accent-strong);
             font-weight: 700;
         }
 
@@ -331,7 +332,7 @@
             padding: 0 18px;
             border: 0;
             border-radius: 11px;
-            background: var(--blue);
+            background: var(--accent);
             color: #fff;
             cursor: pointer;
             font: inherit;
@@ -354,23 +355,23 @@
         .form-error {
             min-height: 1.25em;
             margin: 10px 0 0;
-            color: #fca5a5;
+            color: #9c3f35;
             font-size: .8rem;
         }
 
         .reflection-card {
             margin-top: 18px;
             padding: 22px;
-            border: 1px solid rgba(75, 131, 255, .32);
+            border: 1px solid rgba(91, 115, 95, .28);
             border-radius: 16px;
-            background: linear-gradient(145deg, rgba(75, 131, 255, .11), rgba(18, 26, 39, .96) 58%);
+            background: linear-gradient(145deg, rgba(91, 115, 95, .1), rgba(255, 253, 248, .98) 58%);
             color: var(--text);
             text-align: left;
         }
 
         .reflection-kicker {
             margin: 0 0 8px;
-            color: #a9c5ff;
+            color: var(--accent-strong);
             font-size: .75rem;
             font-weight: 800;
             letter-spacing: .08em;
@@ -385,7 +386,7 @@
 
         .reflection-copy {
             margin: 0;
-            color: #c1ccdc;
+            color: #514a41;
             font-size: .9rem;
             line-height: 1.75;
         }
@@ -393,9 +394,9 @@
         .reflection-prompt {
             margin-top: 17px;
             padding: 15px;
-            border-left: 3px solid var(--blue);
+            border-left: 3px solid var(--accent);
             border-radius: 0 10px 10px 0;
-            background: rgba(11, 15, 23, .55);
+            background: rgba(245, 241, 233, .8);
         }
 
         .reflection-prompt h4,
@@ -408,7 +409,7 @@
         .reflection-prompt p,
         .reflection-step p {
             margin: 0;
-            color: #c1ccdc;
+            color: #514a41;
             font-size: .85rem;
             line-height: 1.65;
         }
@@ -426,8 +427,8 @@
 
         .how-section {
             padding: 60px 24px 74px;
-            border-top: 1px solid rgba(37, 50, 71, .7);
-            background: rgba(13, 19, 29, .72);
+            border-top: 1px solid rgba(226, 216, 202, .9);
+            background: rgba(239, 233, 223, .72);
         }
 
         .how-inner {
@@ -470,8 +471,8 @@
             height: 32px;
             place-items: center;
             border-radius: 10px;
-            background: var(--blue-soft);
-            color: #a9c5ff;
+            background: var(--accent-soft);
+            color: var(--accent-strong);
             font-size: .82rem;
             font-weight: 800;
         }
@@ -502,7 +503,7 @@
         }
 
         .footer-contact {
-            color: #b7ceff;
+            color: var(--accent-strong);
             font-weight: 700;
             text-decoration: none;
         }
@@ -514,7 +515,7 @@
         }
 
         .footer-contact:hover {
-            color: #fff;
+            color: var(--text);
         }
 
         @media (max-width: 640px) {
