@@ -71,6 +71,155 @@
             padding: 0 24px;
         }
 
+        .comfort-control {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .comfort-trigger {
+            display: inline-flex;
+            min-height: 42px;
+            align-items: center;
+            gap: 8px;
+            padding: 0 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(255, 253, 248, .78);
+            color: var(--text);
+            font: inherit;
+            font-size: .78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .comfort-trigger:hover,
+        .comfort-trigger[aria-expanded="true"] {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            box-shadow: 0 7px 18px rgba(53, 47, 41, .12);
+        }
+
+        .comfort-trigger:active {
+            transform: scale(.97);
+        }
+
+        .comfort-trigger:focus-visible,
+        .comfort-option:focus-visible,
+        .color-swatch:focus-visible,
+        .custom-color:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .comfort-trigger svg {
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
+            color: var(--accent-strong);
+        }
+
+        .comfort-panel {
+            position: absolute;
+            z-index: 10;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 238px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: 0 14px 38px rgba(83, 66, 47, .16);
+        }
+
+        .comfort-panel[hidden] {
+            display: none;
+        }
+
+        .comfort-option {
+            display: block;
+            width: 100%;
+            min-height: 40px;
+            padding: 0 11px;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text);
+            font: inherit;
+            font-size: .82rem;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .comfort-option:hover,
+        .comfort-option[aria-pressed="true"] {
+            background: var(--accent-soft);
+            color: var(--accent-strong);
+        }
+
+        .comfort-option[aria-pressed="true"]::after {
+            float: right;
+            content: "✓";
+            font-weight: 800;
+        }
+
+        .custom-colors {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 8px 2px 2px;
+            padding: 10px 4px 3px;
+            border-top: 1px solid var(--border);
+        }
+
+        .custom-colors[hidden] {
+            display: none;
+        }
+
+        .color-swatch,
+        .custom-color {
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            border: 2px solid var(--surface);
+            border-radius: 50%;
+            outline: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .color-swatch {
+            background: var(--swatch);
+        }
+
+        .custom-color {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        body[data-comfort="maximum"] {
+            --page: #ede7dc;
+            --surface: #fffaf1;
+            --surface-hover: #eee4d5;
+            --border: #d4c5b2;
+            --text: #2f2b26;
+            --muted: #5c554b;
+            --accent: #315f7d;
+            --accent-strong: #214860;
+            --accent-soft: rgba(49, 95, 125, .14);
+        }
+
+        body[data-comfort="maximum"] .hero-copy,
+        body[data-comfort="maximum"] .section-copy,
+        body[data-comfort="maximum"] .step p,
+        body[data-comfort="maximum"] .reflection-copy,
+        body[data-comfort="maximum"] .reflection-prompt p,
+        body[data-comfort="maximum"] .reflection-step p {
+            font-size: 1.02em;
+            line-height: 1.82;
+        }
+
         .logo {
             color: var(--text);
             font-size: 1.28rem;
@@ -96,15 +245,28 @@
             display: inline-flex;
             min-height: 44px;
             align-items: center;
+            justify-content: center;
+            padding: 0 12px;
+            border-radius: 999px;
             color: var(--muted);
             font-size: .9rem;
             font-weight: 600;
             text-decoration: none;
-            transition: color .2s ease;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
             white-space: nowrap;
         }
 
-        .nav-links a:hover,
+        .nav-links a:hover {
+            transform: translateY(-2px);
+            background: var(--accent-soft);
+            color: var(--accent-strong);
+            box-shadow: 0 6px 16px rgba(53, 47, 41, .1);
+        }
+
+        .nav-links a:active {
+            transform: scale(.97);
+        }
+
         .nav-links a:focus-visible {
             color: var(--text);
         }
@@ -331,7 +493,7 @@
             gap: 9px;
             padding: 0 18px;
             border: 0;
-            border-radius: 11px;
+            border-radius: 999px;
             background: var(--accent);
             color: #fff;
             cursor: pointer;
@@ -339,12 +501,17 @@
             font-size: .86rem;
             font-weight: 800;
             text-decoration: none;
-            transition: filter .2s ease, transform .2s ease;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
         .action-button:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.08);
+            transform: translateY(-2px);
+            filter: brightness(1.07);
+            box-shadow: 0 9px 22px var(--accent-soft);
+        }
+
+        .action-button:active {
+            transform: scale(.97);
         }
 
         .action-button svg {
@@ -521,7 +688,9 @@
         @media (max-width: 640px) {
             .nav {
                 min-height: 66px;
-                padding: 0 18px;
+                flex-wrap: wrap;
+                gap: 6px 12px;
+                padding: 8px 18px;
             }
 
             .logo {
@@ -530,6 +699,11 @@
 
             .nav-links {
                 gap: 16px;
+            }
+
+            .comfort-control {
+                width: 100%;
+                justify-content: flex-end;
             }
 
             .nav-links a {
@@ -605,6 +779,15 @@
                 scroll-behavior: auto !important;
                 transition-duration: .01ms !important;
             }
+
+            .nav-links a:hover,
+            .nav-links a:active,
+            .comfort-trigger:hover,
+            .comfort-trigger:active,
+            .action-button:hover,
+            .action-button:active {
+                transform: none;
+            }
         }
     </style>
 </head>
@@ -626,6 +809,29 @@
                 <li><a href="#como-funciona">Cómo funciona</a></li>
                 <li><a href="#privacidad">Privacidad</a></li>
             </ul>
+            <div class="comfort-control">
+                <button class="comfort-trigger" id="comfort-trigger" type="button" aria-expanded="false" aria-controls="comfort-panel" aria-label="Cambiar tema visual">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3c0-4.7-4-8.5-9-8.5Z"></path>
+                        <circle cx="7.5" cy="10" r="1"></circle>
+                        <circle cx="11" cy="6.8" r="1"></circle>
+                        <circle cx="15" cy="7.5" r="1"></circle>
+                    </svg>
+                    <span id="comfort-label">Original</span>
+                </button>
+                <div class="comfort-panel" id="comfort-panel" hidden>
+                    <button class="comfort-option" type="button" data-mode="original" aria-pressed="true">Original</button>
+                    <button class="comfort-option" type="button" data-mode="custom" aria-pressed="false">Color personalizado</button>
+                    <button class="comfort-option" type="button" data-mode="maximum" aria-pressed="false">Máximo confort</button>
+                    <div class="custom-colors" id="custom-colors" hidden aria-label="Colores personalizados">
+                        <button class="color-swatch" type="button" style="--swatch:#237a4b" data-color="#237a4b" aria-label="Verde original"></button>
+                        <button class="color-swatch" type="button" style="--swatch:#315f7d" data-color="#315f7d" aria-label="Azul calma"></button>
+                        <button class="color-swatch" type="button" style="--swatch:#7b5aa6" data-color="#7b5aa6" aria-label="Violeta suave"></button>
+                        <button class="color-swatch" type="button" style="--swatch:#a15c47" data-color="#a15c47" aria-label="Terracota suave"></button>
+                        <input class="custom-color" id="custom-accent" type="color" value="#237a4b" aria-label="Elegir otro color">
+                    </div>
+                </div>
+            </div>
         </nav>
     </header>
 
@@ -728,6 +934,118 @@
     </footer>
 
     <script>
+        const comfortTrigger = document.getElementById('comfort-trigger');
+        const comfortLabel = document.getElementById('comfort-label');
+        const comfortPanel = document.getElementById('comfort-panel');
+        const customColors = document.getElementById('custom-colors');
+        const customAccent = document.getElementById('custom-accent');
+        const comfortOptions = document.querySelectorAll('.comfort-option');
+
+        function hexToRgb(hex) {
+            const value = hex.replace('#', '');
+            return {
+                r: parseInt(value.slice(0, 2), 16),
+                g: parseInt(value.slice(2, 4), 16),
+                b: parseInt(value.slice(4, 6), 16)
+            };
+        }
+
+        function mixWithBlack(hex, amount) {
+            const rgb = hexToRgb(hex);
+            return `rgb(${Math.round(rgb.r * (1 - amount))}, ${Math.round(rgb.g * (1 - amount))}, ${Math.round(rgb.b * (1 - amount))})`;
+        }
+
+        function applyCustomAccent(hex) {
+            const rgb = hexToRgb(hex);
+            document.documentElement.style.setProperty('--accent', hex);
+            document.documentElement.style.setProperty('--accent-strong', mixWithBlack(hex, 0.28));
+            document.documentElement.style.setProperty('--accent-soft', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, .14)`);
+            customAccent.value = hex;
+        }
+
+        function applyComfortMode(mode, accent) {
+            document.body.dataset.comfort = mode;
+            customColors.hidden = mode !== 'custom';
+            comfortLabel.textContent = {
+                original: 'Original',
+                custom: 'A tu gusto',
+                maximum: 'Máximo confort'
+            }[mode];
+            comfortOptions.forEach((option) => {
+                option.setAttribute('aria-pressed', String(option.dataset.mode === mode));
+            });
+
+            if (mode === 'original') {
+                document.documentElement.style.removeProperty('--accent');
+                document.documentElement.style.removeProperty('--accent-strong');
+                document.documentElement.style.removeProperty('--accent-soft');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f5f1e9');
+            } else if (mode === 'maximum') {
+                document.documentElement.style.removeProperty('--accent');
+                document.documentElement.style.removeProperty('--accent-strong');
+                document.documentElement.style.removeProperty('--accent-soft');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ede7dc');
+            } else {
+                applyCustomAccent(accent || '#237a4b');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f5f1e9');
+            }
+
+            localStorage.setItem('apex-comfort-mode', mode);
+            if (mode === 'custom') {
+                localStorage.setItem('apex-comfort-accent', accent || customAccent.value);
+            }
+        }
+
+        const savedMode = localStorage.getItem('apex-comfort-mode') || 'original';
+        const savedAccent = localStorage.getItem('apex-comfort-accent') || '#237a4b';
+        const activeComfortMode = ['original', 'custom', 'maximum'].includes(savedMode) ? savedMode : 'original';
+        applyComfortMode(activeComfortMode, savedAccent);
+
+        comfortTrigger.addEventListener('click', () => {
+            const expanded = comfortTrigger.getAttribute('aria-expanded') === 'true';
+            comfortTrigger.setAttribute('aria-expanded', String(!expanded));
+            comfortPanel.hidden = expanded;
+        });
+
+        comfortOptions.forEach((option) => {
+            option.addEventListener('click', () => {
+                const mode = option.dataset.mode;
+                applyComfortMode(mode, localStorage.getItem('apex-comfort-accent') || savedAccent);
+                if (mode !== 'custom') {
+                    comfortPanel.hidden = true;
+                    comfortTrigger.setAttribute('aria-expanded', 'false');
+                    comfortTrigger.focus();
+                }
+            });
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('.comfort-control')) {
+                comfortPanel.hidden = true;
+                comfortTrigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !comfortPanel.hidden) {
+                comfortPanel.hidden = true;
+                comfortTrigger.setAttribute('aria-expanded', 'false');
+                comfortTrigger.focus();
+            }
+        });
+
+        document.querySelectorAll('.color-swatch').forEach((swatch) => {
+            swatch.addEventListener('click', () => {
+                applyCustomAccent(swatch.dataset.color);
+                localStorage.setItem('apex-comfort-accent', swatch.dataset.color);
+            });
+        });
+
+        customAccent.addEventListener('input', () => {
+            applyCustomAccent(customAccent.value);
+            localStorage.setItem('apex-comfort-accent', customAccent.value);
+        });
+
         const choices = document.querySelectorAll('.choice');
         const form = document.getElementById('help-form');
         const details = document.getElementById('details');
