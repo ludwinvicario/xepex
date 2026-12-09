@@ -39,6 +39,8 @@
         }
 
         body {
+            position: relative;
+            isolation: isolate;
             min-height: 100vh;
             margin: 0;
             background:
@@ -46,6 +48,60 @@
                 var(--page);
             color: var(--text);
             font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .ambient-orbs {
+            position: fixed;
+            z-index: 0;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: absolute;
+            width: clamp(280px, 42vw, 620px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .8;
+            animation: aurora-float 15s ease-in-out infinite alternate;
+        }
+
+        .ambient-orb-one {
+            top: -18%;
+            left: -14%;
+            background: rgba(35, 122, 75, .2);
+        }
+
+        .ambient-orb-two {
+            top: 28%;
+            right: -18%;
+            background: rgba(190, 151, 111, .2);
+            animation-delay: -5s;
+        }
+
+        .ambient-orb-three {
+            bottom: -34%;
+            left: 28%;
+            background: rgba(122, 157, 125, .18);
+            animation-delay: -10s;
+        }
+
+        main,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes aurora-float {
+            from {
+                transform: translate3d(-4%, -2%, 0) scale(.94);
+            }
+
+            to {
+                transform: translate3d(5%, 3%, 0) scale(1.06);
+            }
         }
 
         a {
@@ -59,6 +115,7 @@
             border-bottom: 1px solid rgba(226, 216, 202, .9);
             background: rgba(250, 247, 241, .92);
             backdrop-filter: blur(14px);
+            animation: header-arrive .7s ease-out 2.8s both;
         }
 
         .nav {
@@ -96,7 +153,7 @@
 
         .comfort-trigger:hover,
         .comfort-trigger[aria-expanded="true"] {
-            transform: translateY(-2px);
+            transform: translateY(-4px);
             border-color: var(--accent);
             background: var(--accent-soft);
             box-shadow: 0 7px 18px rgba(53, 47, 41, .12);
@@ -291,10 +348,27 @@
         }
 
         .hero {
+            position: relative;
+            isolation: isolate;
             width: min(820px, 100%);
             margin: 0 auto;
             padding: 82px 24px 70px;
             text-align: center;
+        }
+
+        .hero::before {
+            position: absolute;
+            z-index: -1;
+            top: 18px;
+            left: 50%;
+            width: min(760px, 100vw);
+            height: 440px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(208, 173, 132, .25), rgba(208, 173, 132, .08) 42%, transparent 72%);
+            content: "";
+            pointer-events: none;
+            transform: translateX(-50%);
+            animation: welcome-glow 9s ease-in-out 1s infinite alternate;
         }
 
         .eyebrow {
@@ -310,6 +384,7 @@
             font-size: .78rem;
             font-weight: 700;
             letter-spacing: .02em;
+            animation: welcome-rise .8s cubic-bezier(.2, .75, .25, 1) .12s both;
         }
 
         .eyebrow-dot {
@@ -318,6 +393,7 @@
             border-radius: 50%;
             background: var(--accent);
             box-shadow: 0 0 12px rgba(35, 122, 75, .35);
+            animation: dot-breathe 2.8s ease-in-out 1s infinite;
         }
 
         h1 {
@@ -326,6 +402,7 @@
             font-weight: 800;
             letter-spacing: -.065em;
             line-height: 1.04;
+            animation: welcome-rise .9s cubic-bezier(.2, .75, .25, 1) .24s both;
         }
 
         h1 span {
@@ -338,6 +415,7 @@
             color: var(--muted);
             font-size: clamp(1rem, 2vw, 1.12rem);
             line-height: 1.8;
+            animation: welcome-rise .9s cubic-bezier(.2, .75, .25, 1) .38s both;
         }
 
         .choice-panel {
@@ -348,6 +426,231 @@
             background: rgba(255, 253, 248, .9);
             text-align: left;
             box-shadow: 0 24px 80px rgba(83, 66, 47, .09);
+            animation: welcome-rise 1s cubic-bezier(.2, .75, .25, 1) .52s both;
+        }
+
+        .welcome-curtain {
+            position: fixed;
+            z-index: 20;
+            inset: 0 0 auto;
+            height: 100vh;
+            overflow: hidden;
+            pointer-events: none;
+            animation: curtain-dismiss 1ms 3.2s forwards;
+        }
+
+        .curtain-panel {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 51vw;
+            background:
+                radial-gradient(ellipse at 50% 12%, rgba(224, 232, 236, .12), transparent 58%),
+                repeating-linear-gradient(90deg, rgba(0, 15, 10, .28) 0%, rgba(0, 15, 10, .08) 12%, rgba(207, 220, 214, .12) 25%, rgba(0, 15, 10, .08) 40%, rgba(0, 15, 10, .25) 55%, rgba(207, 220, 214, .1) 72%, rgba(0, 15, 10, .08) 87%, rgba(0, 15, 10, .28) 100%),
+                linear-gradient(90deg, #061d16 0%, #124b35 13%, #0a2e21 27%, #14513a 42%, #08271c 57%, #174e38 72%, #09291e 87%, #10432f 100%);
+            background-size: auto, 176px 100%, auto;
+            box-shadow: inset 0 0 70px rgba(0, 12, 8, .26), inset 12px 0 30px rgba(225, 233, 236, .05);
+        }
+
+        .curtain-panel-left {
+            left: 0;
+            transform-origin: left center;
+            animation: curtain-open-left 2.8s cubic-bezier(.45, 0, .55, 1) .18s both;
+        }
+
+        .curtain-panel-right {
+            right: 0;
+            transform-origin: right center;
+            animation: curtain-open-right 2.8s cubic-bezier(.45, 0, .55, 1) .18s both;
+        }
+
+        .curtain-panel-left::before,
+        .curtain-panel-right::before {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #e1e5e8, #929da5 24%, #d9dfe3 52%, #929da5 78%, #e1e5e8);
+            content: "";
+            box-shadow: 0 0 12px rgba(216, 225, 230, .35);
+        }
+
+        .curtain-panel-left::before {
+            left: 3%;
+        }
+
+        .curtain-panel-right::before {
+            right: 3%;
+        }
+
+        .curtain-rod {
+            position: absolute;
+            z-index: 4;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 9px;
+            background: linear-gradient(180deg, #f1f3f4 0%, #9da6ad 42%, #e0e4e7 70%, #707b83 100%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+        }
+
+        .curtain-valance {
+            position: absolute;
+            z-index: 3;
+            top: 8px;
+            left: 0;
+            width: 100%;
+            height: 82px;
+            pointer-events: none;
+            animation: curtain-valance-open 2.8s cubic-bezier(.45, 0, .55, 1) .18s both;
+        }
+
+        .curtain-valance::before {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 25px;
+            background: linear-gradient(180deg, #174c38, #0b3023);
+            content: "";
+            box-shadow: 0 5px 12px rgba(0, 0, 0, .2);
+        }
+
+        .curtain-swag {
+            position: absolute;
+            top: 8px;
+            width: 20%;
+            height: 54px;
+            border-bottom: 3px solid #d5dbe0;
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3));
+        }
+
+        .curtain-swag:nth-of-type(1) { left: 0; }
+        .curtain-swag:nth-of-type(2) { left: 20%; }
+        .curtain-swag:nth-of-type(3) { left: 40%; }
+        .curtain-swag:nth-of-type(4) { left: 60%; }
+        .curtain-swag:nth-of-type(5) { left: 80%; }
+
+        .curtain-knot {
+            position: absolute;
+            top: 14px;
+            left: var(--position);
+            width: 19px;
+            height: 19px;
+            border: 1px solid #edf0f2;
+            border-radius: 50%;
+            background: radial-gradient(circle at 34% 28%, #fff 0%, #d3d9de 28%, #7e8991 62%, #e2e6e9 78%, #68747c 100%);
+            box-shadow: 0 0 7px rgba(224, 232, 236, .55), 0 2px 4px rgba(0, 0, 0, .3);
+            transform: translateX(-50%);
+        }
+
+        .curtain-tassel {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            width: 7px;
+            height: 21px;
+            border-radius: 0 0 4px 4px;
+            background: linear-gradient(90deg, #77828a, #e1e5e8 45%, #a8b1b8 72%, #68747c);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .28);
+            transform: translateX(-50%);
+        }
+
+        @keyframes curtain-open-left {
+            from {
+                transform: translateX(0) scaleX(1);
+            }
+
+            70% {
+                transform: translateX(-2%) scaleX(.28);
+            }
+
+            to {
+                transform: translateX(-2%) scaleX(.14);
+            }
+        }
+
+        @keyframes curtain-open-right {
+            from {
+                transform: translateX(0) scaleX(1);
+            }
+
+            70% {
+                transform: translateX(2%) scaleX(.28);
+            }
+
+            to {
+                transform: translateX(2%) scaleX(.14);
+            }
+        }
+
+        @keyframes curtain-valance-open {
+            0%,
+            58% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-115%);
+            }
+        }
+
+        @keyframes curtain-dismiss {
+            to {
+                visibility: hidden;
+            }
+        }
+
+        @keyframes header-arrive {
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes welcome-rise {
+            from {
+                opacity: 0;
+                filter: blur(5px);
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes welcome-glow {
+            from {
+                opacity: .65;
+                transform: translateX(-50%) scale(.94);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.04);
+            }
+        }
+
+        @keyframes dot-breathe {
+            0%,
+            100% {
+                box-shadow: 0 0 8px rgba(35, 122, 75, .25);
+            }
+
+            50% {
+                box-shadow: 0 0 16px rgba(35, 122, 75, .65);
+            }
         }
 
         .choice-label {
@@ -365,31 +668,99 @@
         }
 
         .choices {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 11px;
+            position: relative;
+            width: min(100%, 500px);
+            aspect-ratio: 1;
+            margin: 18px auto 10px;
+        }
+
+        .choices::before,
+        .choices::after {
+            position: absolute;
+            border: 1px solid rgba(190, 151, 111, .2);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .choices::before {
+            inset: 1%;
+            box-shadow: inset 0 0 65px rgba(190, 151, 111, .06), 0 0 42px rgba(190, 151, 111, .06);
+        }
+
+        .choices::after {
+            inset: 19%;
+            border-color: rgba(35, 122, 75, .12);
+            box-shadow: 0 0 0 18px rgba(190, 151, 111, .025), 0 0 0 19px rgba(190, 151, 111, .08);
         }
 
         .choice {
             display: flex;
-            min-height: 66px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: clamp(72px, 18vw, 112px);
+            height: clamp(72px, 18vw, 112px);
+            min-height: 0;
             align-items: center;
-            gap: 12px;
-            padding: 13px 15px;
+            justify-content: center;
+            flex-direction: column;
+            gap: 4px;
+            padding: 4px;
             border: 1px solid var(--border);
-            border-radius: 13px;
+            border-radius: 50%;
             background: #fffaf3;
             color: var(--text);
             cursor: pointer;
             font: inherit;
-            font-size: .88rem;
+            font-size: clamp(.62rem, 2.4vw, .78rem);
             font-weight: 600;
-            text-align: left;
+            line-height: 1.15;
+            text-align: center;
+            transform: translate(-50%, -50%);
             transition: border-color .2s ease, background .2s ease, transform .2s ease;
+            z-index: 1;
+        }
+
+        .choice[data-reflection="time"] { top: 12%; left: 50%; }
+        .choice[data-reflection="support"] { top: 23%; left: 77%; }
+        .choice[data-reflection="work"] { top: 50%; left: 88%; }
+        .choice[data-reflection="family"] { top: 77%; left: 77%; }
+        .choice[data-reflection="money"] { top: 88%; left: 50%; }
+        .choice[data-reflection="other"] { top: 77%; left: 23%; }
+        .choice[data-reflection="relationships"] { top: 50%; left: 12%; }
+
+        .choice[data-reflection="everyday"] {
+            width: clamp(132px, 32vw, 170px);
+            height: clamp(132px, 32vw, 170px);
+            border-color: rgba(190, 151, 111, .4);
+            background-color: #f8e6d1;
+            background-image: radial-gradient(circle at 42% 34%, #fff8ed, #f8e6d1 72%, #f1d8bd);
+            box-shadow: 0 9px 28px rgba(134, 97, 63, .16), inset 0 0 0 4px rgba(255, 255, 255, .46);
+            font-size: .88rem;
+            z-index: 2;
+        }
+
+        .choice-icon {
+            display: grid;
+            width: 24px;
+            height: 24px;
+            flex: 0 0 24px;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(178, 153, 120, .15);
+            color: var(--accent-strong);
+            font-size: 1rem;
+        }
+
+        .choice[data-reflection="everyday"] .choice-icon {
+            width: 38px;
+            height: 38px;
+            flex-basis: 38px;
+            font-size: 1.25rem;
         }
 
         .choice:hover {
-            transform: translateY(-2px);
             border-color: #7ea58a;
             background: var(--surface-hover);
         }
@@ -399,18 +770,6 @@
             background: var(--accent-soft);
             color: var(--text);
             box-shadow: 0 0 0 2px rgba(35, 122, 75, .12);
-        }
-
-        .choice-icon {
-            display: grid;
-            width: 34px;
-            height: 34px;
-            flex: 0 0 34px;
-            place-items: center;
-            border-radius: 10px;
-            background: rgba(178, 153, 120, .15);
-            color: var(--accent-strong);
-            font-size: 1rem;
         }
 
         .choice[aria-pressed="true"] .choice-icon {
@@ -505,7 +864,7 @@
         }
 
         .action-button:hover {
-            transform: translateY(-2px);
+            transform: translateY(-4px);
             filter: brightness(1.07);
             box-shadow: 0 9px 22px var(--accent-soft);
         }
@@ -517,6 +876,19 @@
         .action-button svg {
             width: 18px;
             height: 18px;
+            animation: calm-breathe 5s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes calm-breathe {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.04);
+            }
         }
 
         .form-error {
@@ -524,6 +896,127 @@
             margin: 10px 0 0;
             color: #9c3f35;
             font-size: .8rem;
+        }
+
+        .money-tool {
+            margin-top: 16px;
+            padding: 20px;
+            border: 1px solid rgba(35, 122, 75, .24);
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(35, 122, 75, .07), var(--surface));
+            text-align: left;
+        }
+
+        .money-tool[hidden],
+        .money-calculator[hidden] {
+            display: none;
+        }
+
+        .money-tool-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .money-tool-kicker {
+            margin: 0 0 5px;
+            color: var(--accent-strong);
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .money-tool-title {
+            margin: 0 0 6px;
+            font-size: 1.02rem;
+        }
+
+        .money-tool-copy,
+        .money-tool-privacy,
+        .money-tool-disclaimer {
+            margin: 0;
+            color: var(--muted);
+            font-size: .8rem;
+            line-height: 1.55;
+        }
+
+        .money-tool-privacy {
+            margin-top: 5px;
+            font-size: .74rem;
+        }
+
+        .money-tool-toggle {
+            min-height: 42px;
+            flex: 0 0 auto;
+            padding: 0 16px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--accent-strong);
+            cursor: pointer;
+            font: inherit;
+            font-size: .82rem;
+            font-weight: 700;
+            transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+        }
+
+        .money-tool-toggle:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            background: var(--surface-hover);
+        }
+
+        .money-calculator {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .money-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .money-field label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text);
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        .money-field input {
+            width: 100%;
+            min-height: 44px;
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--text);
+            font: inherit;
+            font-size: .88rem;
+        }
+
+        .money-field input:focus {
+            border-color: var(--accent);
+            outline: 3px solid var(--accent-soft);
+        }
+
+        .money-result {
+            min-height: 1.5em;
+            margin: 12px 0 4px;
+            color: var(--accent-strong);
+            font-size: .88rem;
+            font-weight: 700;
+            line-height: 1.55;
+        }
+
+        .money-tool-disclaimer {
+            font-size: .73rem;
         }
 
         .reflection-card {
@@ -630,6 +1123,41 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             background: var(--surface);
+            transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, background-color .28s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            background-color: var(--surface-hover);
+            box-shadow: 0 12px 28px rgba(53, 47, 41, .1);
+        }
+
+        .magnetic-target {
+            --pointer-x: 50%;
+            --pointer-y: 50%;
+            --magnetic-x: 0px;
+            --magnetic-y: 0px;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .65s ease, transform .65s cubic-bezier(.2, .75, .25, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .steps .step:nth-child(2) {
+            --reveal-delay: 90ms;
+        }
+
+        .steps .step:nth-child(3) {
+            --reveal-delay: 180ms;
         }
 
         .step-number {
@@ -667,6 +1195,31 @@
             padding: 24px;
             color: var(--muted);
             font-size: .8rem;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .magnetic-target {
+                transition: transform .25s cubic-bezier(.2, .75, .25, 1), border-color .25s ease, box-shadow .25s ease, filter .25s ease;
+            }
+
+            .magnetic-target:hover {
+                transform: translate3d(var(--magnetic-x), var(--magnetic-y), 0) translateY(-4px);
+                border-color: var(--accent);
+                background-image: radial-gradient(150px circle at var(--pointer-x) var(--pointer-y), rgba(255, 255, 255, .36), transparent 75%);
+                box-shadow: 0 10px 24px rgba(35, 90, 58, .14);
+            }
+
+            .choices .magnetic-target:hover {
+                transform: translate(-50%, -50%) translate3d(var(--magnetic-x), var(--magnetic-y), 0) translateY(-4px);
+            }
+
+            .magnetic-target:active {
+                transform: scale(.98);
+            }
+
+            .choices .magnetic-target:active {
+                transform: translate(-50%, -50%) scale(.98);
+            }
         }
 
         .footer-contact {
@@ -718,18 +1271,23 @@
                 padding: 18px;
             }
 
-            .choices {
-                grid-template-columns: 1fr;
-                gap: 9px;
-            }
-
-            .choice {
-                min-height: 58px;
-            }
-
             .form-bottom {
                 align-items: stretch;
                 flex-direction: column;
+            }
+
+            .money-tool-heading {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .money-tool-toggle {
+                width: 100%;
+            }
+
+            .money-inputs {
+                grid-template-columns: 1fr;
             }
 
             .action-button {
@@ -772,12 +1330,67 @@
             }
         }
 
+        @media (max-width: 360px) {
+            .choice {
+                width: 64px;
+                height: 64px;
+                gap: 3px;
+                padding: 3px;
+                font-size: .56rem;
+            }
+
+            .choice[data-reflection="everyday"] {
+                width: 110px;
+                height: 110px;
+                font-size: .8rem;
+            }
+
+            .choice[data-reflection="everyday"] .choice-icon {
+                width: 34px;
+                height: 34px;
+                flex-basis: 34px;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
             *::after {
                 scroll-behavior: auto !important;
                 transition-duration: .01ms !important;
+                animation: none !important;
+            }
+
+            .welcome-curtain {
+                display: none;
+            }
+
+            .scroll-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .magnetic-target:hover,
+            .magnetic-target:active {
+                transform: none;
+                background-image: none;
+            }
+
+            .choices .magnetic-target:hover,
+            .choices .magnetic-target:active {
+                transform: translate(-50%, -50%);
+            }
+
+            .site-header,
+            .eyebrow,
+            .eyebrow-dot,
+            h1,
+            .hero-copy,
+            .choice-panel {
+                opacity: 1;
+                filter: none;
+                transform: none;
             }
 
             .nav-links a:hover,
@@ -792,6 +1405,29 @@
     </style>
 </head>
 <body>
+    <div class="ambient-orbs" aria-hidden="true">
+        <span class="ambient-orb ambient-orb-one"></span>
+        <span class="ambient-orb ambient-orb-two"></span>
+        <span class="ambient-orb ambient-orb-three"></span>
+    </div>
+    <div class="welcome-curtain" aria-hidden="true">
+        <div class="curtain-panel curtain-panel-left"></div>
+        <div class="curtain-panel curtain-panel-right"></div>
+        <div class="curtain-rod"></div>
+        <div class="curtain-valance">
+            <span class="curtain-swag"></span>
+            <span class="curtain-swag"></span>
+            <span class="curtain-swag"></span>
+            <span class="curtain-swag"></span>
+            <span class="curtain-swag"></span>
+            <span class="curtain-knot" style="--position: 2%"><span class="curtain-tassel"></span></span>
+            <span class="curtain-knot" style="--position: 21.2%"><span class="curtain-tassel"></span></span>
+            <span class="curtain-knot" style="--position: 40.4%"><span class="curtain-tassel"></span></span>
+            <span class="curtain-knot" style="--position: 59.6%"><span class="curtain-tassel"></span></span>
+            <span class="curtain-knot" style="--position: 78.8%"><span class="curtain-tassel"></span></span>
+            <span class="curtain-knot" style="--position: 98%"><span class="curtain-tassel"></span></span>
+        </div>
+    </div>
     <header class="site-header">
         <nav class="nav" aria-label="Navegación principal">
             <a class="logo" href="#inicio">APEX<span>CONFORT</span></a>
@@ -857,6 +1493,22 @@
                             <span class="choice-icon" aria-hidden="true">🧩</span>
                             <span>Necesito resolver algo</span>
                         </button>
+                        <button class="choice" type="button" aria-pressed="false" data-reflection="work">
+                            <span class="choice-icon" aria-hidden="true">💼</span>
+                            <span>Trabajo o estudios</span>
+                        </button>
+                        <button class="choice" type="button" aria-pressed="false" data-reflection="relationships">
+                            <span class="choice-icon" aria-hidden="true">🤝</span>
+                            <span>Relaciones</span>
+                        </button>
+                        <button class="choice" type="button" aria-pressed="false" data-reflection="family">
+                            <span class="choice-icon" aria-hidden="true">🏠</span>
+                            <span>Familia o convivencia</span>
+                        </button>
+                        <button class="choice" type="button" aria-pressed="false" data-reflection="money">
+                            <span class="choice-icon" aria-hidden="true">💰</span>
+                            <span>Dinero y gastos</span>
+                        </button>
                         <button class="choice" type="button" aria-pressed="false" data-reflection="other">
                             <span class="choice-icon" aria-hidden="true">💬</span>
                             <span>Es otra cosa</span>
@@ -899,6 +1551,33 @@
                     </div>
                     <p class="reflection-footnote">Quédate solo con lo que te haga sentido. No tienes que resolverlo todo ahora.</p>
                 </div>
+                <section class="money-tool" id="money-tool" aria-labelledby="money-tool-title" hidden>
+                    <div class="money-tool-heading">
+                        <div>
+                            <p class="money-tool-kicker">Un paso práctico, si te sirve</p>
+                            <h3 class="money-tool-title" id="money-tool-title">¿Te serviría ordenar tus números?</h3>
+                            <p class="money-tool-copy">Compara tus ingresos y gastos mensuales usando la misma moneda.</p>
+                            <p class="money-tool-privacy">Tus datos se calculan aquí y no se guardan ni se envían.</p>
+                        </div>
+                        <button class="money-tool-toggle" id="money-tool-toggle" type="button" aria-expanded="false" aria-controls="money-calculator">Abrir calculadora</button>
+                    </div>
+                    <div class="money-calculator" id="money-calculator" hidden>
+                        <div class="money-inputs">
+                            <div class="money-field">
+                                <label for="monthly-income">Ingresos mensuales</label>
+                                <input id="monthly-income" type="text" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="Ej.: 1250000" aria-describedby="money-input-hint">
+                            </div>
+                            <div class="money-field">
+                                <label for="monthly-expenses">Gastos mensuales</label>
+                                <input id="monthly-expenses" type="text" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="Ej.: 900000" aria-describedby="money-input-hint">
+                            </div>
+                        </div>
+                        <p class="money-tool-disclaimer" id="money-input-hint">Escribe solo cifras, sin símbolos ni separadores de miles. Puedes usar coma o punto para los decimales, hasta dos.</p>
+                        <button class="action-button money-calculate" id="money-calculate" type="button">Calcular diferencia</button>
+                        <p class="money-result" id="money-result" role="status" aria-live="polite" aria-atomic="true"></p>
+                        <p class="money-tool-disclaimer">Solo compara los montos ingresados; si falta algún gasto, la diferencia no representa tu saldo real.</p>
+                    </div>
+                </section>
             </form>
         </section>
 
@@ -934,12 +1613,64 @@
     </footer>
 
     <script>
+        const welcomeCurtain = document.querySelector('.welcome-curtain');
+        const curtainEnd = document.querySelector('.how-section');
         const comfortTrigger = document.getElementById('comfort-trigger');
         const comfortLabel = document.getElementById('comfort-label');
         const comfortPanel = document.getElementById('comfort-panel');
         const customColors = document.getElementById('custom-colors');
         const customAccent = document.getElementById('custom-accent');
         const comfortOptions = document.querySelectorAll('.comfort-option');
+
+        function sizeWelcomeCurtain() {
+            const sectionTop = Math.max(0, curtainEnd.getBoundingClientRect().top);
+            welcomeCurtain.style.height = `${Math.ceil(sectionTop)}px`;
+        }
+
+        sizeWelcomeCurtain();
+        window.addEventListener('resize', sizeWelcomeCurtain);
+        window.addEventListener('scroll', sizeWelcomeCurtain, { passive: true });
+        window.addEventListener('load', sizeWelcomeCurtain, { once: true });
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        if (supportsHover && !prefersReducedMotion) {
+            document.querySelectorAll('.choice, .action-button, .comfort-trigger, .step').forEach((target) => {
+                target.classList.add('magnetic-target');
+                target.addEventListener('mousemove', (event) => {
+                    const bounds = target.getBoundingClientRect();
+                    const pointerX = (event.clientX - bounds.left) / bounds.width;
+                    const pointerY = (event.clientY - bounds.top) / bounds.height;
+                    target.style.setProperty('--pointer-x', `${(pointerX * 100).toFixed(1)}%`);
+                    target.style.setProperty('--pointer-y', `${(pointerY * 100).toFixed(1)}%`);
+                    target.style.setProperty('--magnetic-x', `${((pointerX - .5) * 5).toFixed(1)}px`);
+                    target.style.setProperty('--magnetic-y', `${((pointerY - .5) * 5).toFixed(1)}px`);
+                });
+                target.addEventListener('mouseleave', () => {
+                    target.style.setProperty('--pointer-x', '50%');
+                    target.style.setProperty('--pointer-y', '50%');
+                    target.style.setProperty('--magnetic-x', '0px');
+                    target.style.setProperty('--magnetic-y', '0px');
+                });
+            });
+        }
+
+        if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: .12, rootMargin: '0px 0px -32px 0px' });
+
+            document.querySelectorAll('.section-heading, .section-copy, .step, .site-footer').forEach((target) => {
+                target.classList.add('scroll-reveal');
+                revealObserver.observe(target);
+            });
+        }
 
         function hexToRgb(hex) {
             const value = hex.replace('#', '');
@@ -1058,10 +1789,21 @@
         const writingPromptText = document.getElementById('writing-prompt-text');
         const reflectionFollowup = document.getElementById('reflection-followup');
         const reflectionFollowupQuestion = document.getElementById('reflection-followup-question');
+        const moneyTool = document.getElementById('money-tool');
+        const moneyToolToggle = document.getElementById('money-tool-toggle');
+        const moneyCalculator = document.getElementById('money-calculator');
+        const monthlyIncome = document.getElementById('monthly-income');
+        const monthlyExpenses = document.getElementById('monthly-expenses');
+        const calculateMoneyButton = document.getElementById('money-calculate');
+        const moneyResult = document.getElementById('money-result');
         const writingPrompts = {
             time: '¿Qué parte de tu día te gustaría hacer un poco más llevadera?',
             support: '¿Qué te gustaría que alguien comprendiera o te ayudara a resolver?',
             everyday: '¿Qué es lo que más te gustaría aclarar de este asunto?',
+            work: '¿Qué parte del trabajo o los estudios te está ocupando más la cabeza?',
+            relationships: '¿Qué te gustaría poder expresar o entender mejor en esta relación?',
+            family: '¿Qué situación de la convivencia te gustaría hacer un poco más llevadera?',
+            money: '¿Qué gasto, plazo o preocupación sobre el dinero te pesa más ahora?',
             other: '¿Qué te gustaría poder decir, aunque todavía no encuentres las palabras exactas?',
             general: '¿Qué te gustaría ordenar ahora, sin tener que explicarlo todo?'
         };
@@ -1069,6 +1811,10 @@
             time: 'De todo lo que estás llevando, ¿qué podría esperar o compartirse con alguien?',
             support: '¿Cuál sería un primer paso cómodo para buscar el apoyo que necesitas?',
             everyday: '¿Qué pequeño paso te acercaría a resolverlo sin tener que hacerlo todo de una vez?',
+            work: '¿Qué expectativa podrías aclarar, priorizar o conversar con alguien?',
+            relationships: '¿Qué te ayudaría a tener esa conversación con calma y cuidarte también?',
+            family: '¿Qué pedido o límite concreto podría ayudar a que la convivencia se sienta mejor?',
+            money: '¿Qué dato podrías revisar primero para entender mejor tu situación?',
             other: '¿Qué te ayudaría a sentirte un poco más tranquilo o acompañado ahora?',
             general: 'Después de ponerlo en palabras, ¿hay algo que ves con un poco más de claridad?'
         };
@@ -1151,6 +1897,62 @@
                     step: 'Convierte esa duda en una pregunta concreta y busca la respuesta cuando te venga bien.'
                 }
             ],
+            work: [
+                {
+                    title: 'Una exigencia no define todo lo que aportas',
+                    copy: 'El trabajo o los estudios pueden juntar plazos, expectativas y cansancio. No tienes que resolverlo todo de una vez ni medir tu valor por cuánto alcanzas a hacer hoy.',
+                    question: '¿Qué asunto necesita atención primero y qué podría esperar o conversarse?',
+                    step: 'Anota una prioridad y el primer paso pequeño; deja el resto visible para retomarlo con más calma.'
+                },
+                {
+                    title: 'Pedir claridad también es avanzar',
+                    copy: 'Cuando las expectativas no están claras, es fácil cargar con más de lo necesario. Puedes buscar una aclaración sin tener que tener ya todas las respuestas.',
+                    question: '¿Qué indicación, plazo o responsabilidad te gustaría entender mejor?',
+                    step: 'Escribe una pregunta concreta que podrías hacer cuando te sientas listo.'
+                }
+            ],
+            relationships: [
+                {
+                    title: 'Lo que necesitas también merece espacio',
+                    copy: 'En una relación pueden convivir distintas perspectivas. Tomarte un momento para reconocer qué te importa puede ayudarte a expresarlo sin apurarte a encontrar una solución.',
+                    question: '¿Qué te gustaría que la otra persona pudiera comprender de cómo te sientes?',
+                    step: 'Si te sirve, escribe una frase que empiece con «Me gustaría poder contarte…».'
+                },
+                {
+                    title: 'No tienes que resolver una conversación en caliente',
+                    copy: 'Cuando algo importa, puede costar encontrar las palabras. Darse un poco de tiempo puede ayudar a distinguir lo que quieres comunicar de lo que preferirías dejar para después.',
+                    question: '¿Cuál es la idea más importante que quisieras expresar con calma?',
+                    step: 'Anota ese punto para ti y decide más adelante si quieres compartirlo.'
+                }
+            ],
+            family: [
+                {
+                    title: 'La convivencia también necesita acuerdos',
+                    copy: 'Compartir espacios y responsabilidades puede traer roces, incluso cuando hay cariño. Nombrar una situación concreta puede ser un primer paso para hacerla más llevadera.',
+                    question: '¿Qué tarea, momento o acuerdo te gustaría aclarar?',
+                    step: 'Piensa en un pedido concreto que puedas expresar sin intentar resolverlo todo en una sola conversación.'
+                },
+                {
+                    title: 'Puedes cuidar el vínculo y tus límites',
+                    copy: 'Querer a alguien no significa que siempre tengas que poder con todo. Reconocer qué necesitas también puede ayudar a encontrar una forma más clara de acompañarse.',
+                    question: '¿Qué límite o espacio te ayudaría a sentirte más tranquilo?',
+                    step: 'Completa para ti esta frase: «Para estar mejor, me ayudaría…».'
+                }
+            ],
+            money: [
+                {
+                    title: 'Puedes mirar los números de a poco',
+                    copy: 'Las preocupaciones por el dinero pueden sentirse más grandes cuando todo se mezcla. No hace falta resolverlo todo ahora; empezar por entender una parte ya puede ordenar un poco la situación.',
+                    question: '¿Qué gasto, fecha o cantidad te gustaría tener más clara?',
+                    step: 'Anota solo los datos que ya conoces y señala qué información te falta, sin exigirte tomar una decisión hoy.'
+                },
+                {
+                    title: 'No tienes que decidir bajo presión',
+                    copy: 'Cuando hay una decisión económica pendiente, la urgencia puede dificultar pensar con claridad. Si es posible, darte un momento para revisar los detalles también es un paso válido.',
+                    question: '¿Qué dato necesitarías confirmar antes de decidir?',
+                    step: 'Haz una lista breve de lo que sabes y lo que falta verificar; puedes retomarla cuando tengas más calma.'
+                }
+            ],
             other: [
                 {
                     title: 'No tienes que tenerlo todo claro',
@@ -1188,9 +1990,37 @@
             time: [],
             support: [],
             everyday: [],
+            work: [],
+            relationships: [],
+            family: [],
+            money: [],
             other: []
         };
         let selectedReflection = '';
+
+        function resetMoneyTool() {
+            moneyTool.hidden = true;
+            moneyCalculator.hidden = true;
+            moneyToolToggle.setAttribute('aria-expanded', 'false');
+            moneyToolToggle.textContent = 'Abrir calculadora';
+            monthlyIncome.value = '';
+            monthlyExpenses.value = '';
+            moneyResult.textContent = '';
+        }
+
+        function parseMoneyAmount(input) {
+            const value = input.value.trim();
+            if (!/^\d+(?:[.,]\d{1,2})?$/.test(value)) {
+                return null;
+            }
+
+            const amount = Number(value.replace(',', '.'));
+            if (!Number.isFinite(amount) || amount > 90000000000) {
+                return null;
+            }
+
+            return Math.round(amount * 100);
+        }
 
         function getNextReflection(category) {
             const options = reflections[category];
@@ -1219,6 +2049,7 @@
                 choices.forEach((item) => item.setAttribute('aria-pressed', String(item === choice)));
                 errorMessage.textContent = '';
                 resultMessage.hidden = true;
+                resetMoneyTool();
             });
         });
 
@@ -1229,6 +2060,48 @@
         details.addEventListener('input', () => {
             errorMessage.textContent = '';
             resultMessage.hidden = true;
+            resetMoneyTool();
+        });
+
+        moneyToolToggle.addEventListener('click', () => {
+            const expanded = moneyToolToggle.getAttribute('aria-expanded') === 'true';
+            moneyToolToggle.setAttribute('aria-expanded', String(!expanded));
+            moneyCalculator.hidden = expanded;
+            moneyToolToggle.textContent = expanded ? 'Abrir calculadora' : 'Cerrar calculadora';
+            if (!expanded) {
+                monthlyIncome.focus();
+            }
+        });
+
+        [monthlyIncome, monthlyExpenses].forEach((input) => {
+            input.addEventListener('input', () => {
+                moneyResult.textContent = '';
+            });
+            input.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    calculateMoneyButton.click();
+                }
+            });
+        });
+
+        calculateMoneyButton.addEventListener('click', () => {
+            const incomeInCents = parseMoneyAmount(monthlyIncome);
+            const expensesInCents = parseMoneyAmount(monthlyExpenses);
+            if (incomeInCents === null || expensesInCents === null) {
+                moneyResult.textContent = 'Revisa ambos montos: usa cifras sin separadores de miles, hasta dos decimales y un máximo de 90.000.000.000.';
+                return;
+            }
+
+            const differenceInCents = incomeInCents - expensesInCents;
+            const formattedDifference = new Intl.NumberFormat('es', { maximumFractionDigits: 2 }).format(Math.abs(differenceInCents) / 100);
+            if (differenceInCents > 0) {
+                moneyResult.textContent = `Según estos montos, los ingresos superan los gastos por ${formattedDifference} al mes.`;
+            } else if (differenceInCents < 0) {
+                moneyResult.textContent = `Según estos montos, los gastos superan los ingresos por ${formattedDifference} al mes.`;
+            } else {
+                moneyResult.textContent = 'Según estos montos, los ingresos y los gastos quedan iguales.';
+            }
         });
 
         form.addEventListener('submit', (event) => {
@@ -1247,6 +2120,7 @@
             reflectionFollowupQuestion.textContent = followupQuestions[category];
             reflectionFollowup.hidden = !details.value.trim();
             resultMessage.hidden = false;
+            moneyTool.hidden = category !== 'money';
             errorMessage.textContent = '';
         });
     </script>
